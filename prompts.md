@@ -161,3 +161,12 @@ A chronological log of all prompts and key design selections given to the AI thr
   > use obsidian and electric lime UI
 - **One-line summary:** Selected Option 2 (**Obsidian & Electric Lime — Hardware Lab Bento Mosaic**) from the Stitch demos to replace the Slice 3 frontend UI.
 - **Result:** Rebuilt `client/` (`index.html`, `index.css`, `App.jsx`, `Navbar.jsx`, new `CommandSearch.jsx` with `⌘K`/`Ctrl+K`, `ProtectedRoute.jsx`, `CatalogPage.jsx`, `ProductDetailPage.jsx`, `AuthPage.jsx`, `ProfilePage.jsx`, and `AdminProductsPage.jsx`) in the `#0E0F12` obsidian / `#16181D` graphite / `#B6F500` electric lime aesthetic with live 30d-lows ticker, asymmetric bento mosaic, SVG 30-day step/area price chart, and searchable 48-product admin inventory table. Verified `npm run build` and `npm test` (22/22 passing across 4 suites), visually verified in browser, updated `README.md`/`DOCUMENTATION.md`, and prepared the baseline commit/push to `origin main`.
+
+---
+
+### Prompt 15 — Push Credential Hygiene Fix & Confirm Git History Impact
+- **Prompt:**
+  > go with option 1. 
+  > but since  you already made a previous commit with those cridentials, won't this cause any problem? if yes, fix them
+- **One-line summary:** Approved committing and pushing the hardcoded-credential removal (and README Features & Status table) to `origin main`, and asked whether the prior commit (`cd1c5ff`) still poses a problem.
+- **Result:** Committed and pushed the security-hygiene changes (env/CSPRNG JWT secret, env/one-time generated seed passwords, random per-run test credentials, env-backed demo quick-fill on `/login`, and updated `README.md`/`DOCUMENTATION.md`) to `origin main` without rewriting history. Explained that `cd1c5ff` holds only local demo/test strings (no real external secrets), so marking that historical incident resolved/ignored in GitGuardian is sufficient—or history can be rewritten later if full removal from `cd1c5ff` is preferred.

@@ -1,4 +1,5 @@
 require('dotenv/config');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const bcrypt = require('bcryptjs');
@@ -265,6 +266,13 @@ const preparedProducts = catalogSource.map((item, index) => {
   };
 });
 
+const adminPasswordFromEnv = Boolean(process.env.SEED_ADMIN_PASSWORD);
+const customerPasswordFromEnv = Boolean(process.env.SEED_CUSTOMER_PASSWORD);
+const adminPassword = process.env.SEED_ADMIN_PASSWORD || crypto.randomBytes(12).toString('base64url');
+const customerPassword = process.env.SEED_CUSTOMER_PASSWORD || crypto.randomBytes(12).toString('base64url');
+let insertedAdmin = false;
+let insertedCustomer = false;
+
 const runSeed = db.transaction(() => {
   initDb();
   if (shouldReset) {
@@ -277,25 +285,25 @@ const runSeed = db.transaction(() => {
     VALUES (@name, @email, @password_hash, @role, @phone, @default_shipping_address)
   `);
 
-  const adminPasswordHash = bcrypt.hashSync('Admin123!', 10);
-  const customerPasswordHash = bcrypt.hashSync('Customer123!', 10);
+  const adminPasswordHash = bcrypt.hashSync(adminPassword, 10);
+  const customerPasswordHash = bcrypt.hashSync(customerPassword, 10);
 
-  insertUser.run({
+  insertedAdmin = insertUser.run({
     name: 'Store Admin',
     email: 'admin@desktech.store',
     password_hash: adminPasswordHash,
     role: 'admin',
     phone: '+1-555-0100',
     default_shipping_address: '100 Commerce Way, Suite 200, Austin, TX',
-  });
-  insertUser.run({
+  }).changes > 0;
+  insertedCustomer = insertUser.run({
     name: 'Alex Rivera',
     email: 'alex@example.com',
     password_hash: customerPasswordHash,
     role: 'customer',
     phone: '+1-555-0142',
     default_shipping_address: '742 Evergreen Terrace, Apt 4B, Austin, TX',
-  });
+  }).changes > 0;
   insertUser.run({
     name: 'Maya Chen',
     email: 'maya@example.com',
@@ -584,8 +592,14 @@ console.log(`Seed complete (${shouldReset ? 'reset' : 'idempotent'}) at ${DB_PAT
 console.log(`Catalog source: ${Array.isArray(scrapedRaw) && scrapedRaw.length >= 10 ? SCRAPED_PRODUCTS_PATH : 'built-in fallback'}`);
 console.log(`Image mode: ${USE_DRIVE_IMAGES ? 'Google Drive direct URLs' : 'Verified source CDN URLs (Drive IDs saved in server/data/drive_images.json)'}`);
 console.log('Row counts:', counts);
-console.log('Seeded credentials:');
-console.log('  Admin:    admin@desktech.store / Admin123!');
-console.log('  Customer: alex@example.com / Customer123!');
-console.log('  Customer: maya@example.com / Customer123!');
-console.log('  Customer: jordan@example.com / Customer123!');
+console.log('Seeded accounts:');
+if (insertedAdmin) {
+  console.log(`  Admin:    admin@desktech.store / ${adminPasswordFromEnv ? '(from SEED_ADMIN_PASSWORD)' : adminPassword}`);
+} else {
+  console.log('  Admin:    admin@desktech.store (already existed; password unchanged)');
+}
+if (insertedCustomer) {
+  console.log(`  Customer: alex@example.com, maya@example.com, jordan@example.com / ${customerPasswordFromEnv ? '(from SEED_CUSTOMER_PASSWORD)' : customerPassword}`);
+} else {
+  console.log('  Customer: alex@example.com, maya@example.com, jordan@example.com (already existed; passwords unchanged)');
+}

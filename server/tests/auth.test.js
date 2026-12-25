@@ -1,6 +1,6 @@
 const { describe, it, before, after } = require('node:test');
 const assert = require('node:assert/strict');
-const { createTempDb, openDb, runSeed, startTestServer } = require('./helpers/test-env');
+const { TEST_CUSTOMER_PASSWORD, createTempDb, openDb, runSeed, startTestServer } = require('./helpers/test-env');
 
 describe('Auth & Health API', () => {
   let tempDb;
@@ -134,7 +134,7 @@ describe('Auth & Health API', () => {
 
     const unknownUser = await server.request('/api/auth/login', {
       method: 'POST',
-      body: { email: 'nobody@example.com', password: 'Customer123!' },
+      body: { email: 'nobody@example.com', password: TEST_CUSTOMER_PASSWORD },
     });
     assert.equal(unknownUser.status, 401);
   });
@@ -142,7 +142,7 @@ describe('Auth & Health API', () => {
   it('POST /api/auth/login succeeds for valid user and GET /api/auth/me enforces JWT auth', async () => {
     const loginRes = await server.request('/api/auth/login', {
       method: 'POST',
-      body: { email: 'ALEX@example.com', password: 'Customer123!' },
+      body: { email: 'ALEX@example.com', password: TEST_CUSTOMER_PASSWORD },
     });
 
     assert.equal(loginRes.status, 200);

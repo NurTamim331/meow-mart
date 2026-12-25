@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 
+const DEMO_ADMIN_PASSWORD = import.meta.env.VITE_DEMO_ADMIN_PASSWORD || '';
+const DEMO_CUSTOMER_PASSWORD = import.meta.env.VITE_DEMO_CUSTOMER_PASSWORD || '';
+
 export default function AuthPage({ mode = 'login' }) {
   const isRegister = mode === 'register';
   const { login, register } = useAuth();
@@ -43,7 +46,11 @@ export default function AuthPage({ mode = 'login' }) {
   function fillDemo(demoEmail, demoPassword) {
     setEmail(demoEmail);
     setPassword(demoPassword);
-    setError('');
+    setError(
+      demoPassword
+        ? ''
+        : 'Demo password is not set in client/.env. Enter the password from server/.env or seed output.',
+    );
   }
 
   return (
@@ -216,7 +223,7 @@ export default function AuthPage({ mode = 'login' }) {
               <div className="mt-2.5 grid gap-2">
                 <button
                   type="button"
-                  onClick={() => fillDemo('admin@desktech.store', 'Admin123!')}
+                  onClick={() => fillDemo('admin@desktech.store', DEMO_ADMIN_PASSWORD)}
                   className="flex cursor-pointer items-center justify-between rounded-lg border border-[#B6F500]/30 bg-[#B6F500]/5 px-3 py-2 text-left text-xs text-zinc-200 transition hover:bg-[#B6F500]/10"
                 >
                   <span>
@@ -229,7 +236,7 @@ export default function AuthPage({ mode = 'login' }) {
                 </button>
                 <button
                   type="button"
-                  onClick={() => fillDemo('alex@example.com', 'Customer123!')}
+                  onClick={() => fillDemo('alex@example.com', DEMO_CUSTOMER_PASSWORD)}
                   className="flex cursor-pointer items-center justify-between rounded-lg border border-[#262A33] bg-[#16181D] px-3 py-2 text-left text-xs text-zinc-200 transition hover:border-[#3A4150]"
                 >
                   <span>

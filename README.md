@@ -13,6 +13,23 @@ Most stores only show a sale price. Meow Mart connects **shoppers** and the **St
 
 ---
 
+## Features & Status
+
+A clear breakdown of all **Functional Requirements** plus our **Headline Feature**:
+
+| Feature | Status | Details |
+| :--- | :--- | :--- |
+| **User Accounts** | ✅ Completed | Register (`customer` role), log in with JWT, session persistence, and edit user profiles (`name`, `phone`, `default_shipping_address`) with `customer` and `admin` role guards. |
+| **Product Catalog** | ✅ Completed | Browse 48 active products across 8 categories; live keyword search (`⌘K`/`Ctrl+K` quick-search palette), filter by category, effective price range, and rating; sort options & Out of Stock badges. |
+| **Product Management** | ✅ Completed | Store Admin dashboard to add, edit, or remove products (soft-deactivates items referenced by past orders), manage stock, and view inventory KPIs. |
+| **Smart Price Tracker & Timed Special Deals** *(Headline Feature)* | 🟡 Partial | **Done:** Dynamic `effective_price`, **30-Day Lowest Price** badges, 30-day SVG price-history chart & timeline, Admin demand metrics (`active_alert_count`, `avg_target_price`), and Admin launch/clear timed deals.<br>**To Do:** Customer target-price/30d-low alert creation & deletion (`My Price Alerts` page), automatic alert evaluation with deduplication, and real-time `alert:price_drop` notifications. |
+| **Shopping Cart** | ⏳ Planned | DB schema (`cart_items`) is ready; API routes & UI for adding/removing items, updating quantities (stock-validated), and viewing live subtotal/total are yet to be built. |
+| **Checkout & Payment** | ⏳ Planned | DB schema (`orders`, `order_items`) is ready; shipping form, simulated payment gateway (declined card `0002` → `402`), and atomic stock/`expectedTotal` transaction guard (`409`) are yet to be built. |
+| **Order Tracking** | ⏳ Planned | Sample order seed data exists; Customer order history (`Pending`, `Processing`, `Shipped`, `Delivered`, `Cancelled`) and Admin order status management (with atomic stock restore on cancel) are yet to be built. |
+| **Messaging Service** | ⏳ Planned | DB schema (`messages`), sample thread, and Socket.IO transport/Vite proxy are wired; JWT socket auth, real-time 1-to-1 Customer ↔ Admin chat rooms, REST fallback, and chat UI are yet to be built. |
+
+---
+
 ## Tech Stack
 
 | Layer | Stack |
@@ -59,18 +76,20 @@ npm run build
 
 ---
 
-## Demo Credentials
+## Demo Accounts
 
-> *For local development, demos, and grading only — do not use in production.*
+> *For local development, demos, and grading only — no hardcoded passwords or JWT secrets are committed to this repository.*
 
-| Role | Email | Password | Access |
+Set `SEED_ADMIN_PASSWORD` and `SEED_CUSTOMER_PASSWORD` in `server/.env` (see `server/.env.example`) before running `npm run seed`. If left blank, `npm run seed` generates random one-time passwords and prints them once in your terminal. To enable 1-click password fill on `/login`, mirror them in `client/.env` (`VITE_DEMO_ADMIN_PASSWORD`, `VITE_DEMO_CUSTOMER_PASSWORD`; see `client/.env.example`).
+
+| Role | Email | Password Source | Access |
 | :--- | :--- | :--- | :--- |
-| **Store Admin** | `admin@desktech.store` | `Admin123!` | Full inventory CRUD, timed deals, price-demand analytics |
-| **Customer** | `alex@example.com` | `Customer123!` | Profile, catalog, seeded price alerts, notifications, sample orders & chat |
-| **Customer** | `maya@example.com` | `Customer123!` | Profile, catalog, seeded price alerts |
-| **Customer** | `jordan@example.com` | `Customer123!` | Profile, catalog, seeded price alerts & sample order |
+| **Store Admin** | `admin@desktech.store` | `SEED_ADMIN_PASSWORD` (or generated on seed) | Full inventory CRUD, timed deals, price-demand analytics |
+| **Customer** | `alex@example.com` | `SEED_CUSTOMER_PASSWORD` (or generated on seed) | Profile, catalog, seeded price alerts, notifications, sample orders & chat |
+| **Customer** | `maya@example.com` | `SEED_CUSTOMER_PASSWORD` (or generated on seed) | Profile, catalog, seeded price alerts |
+| **Customer** | `jordan@example.com` | `SEED_CUSTOMER_PASSWORD` (or generated on seed) | Profile, catalog, seeded price alerts & sample order |
 
-Quick-fill buttons for both Store Admin and Demo Customer are available right on the `/login` page.
+Quick-fill buttons for both Store Admin and Demo Customer are available right on the `/login` page (reads optional `client/.env` values).
 
 ---
 

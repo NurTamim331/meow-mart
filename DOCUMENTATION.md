@@ -164,16 +164,16 @@ This gives the Store Admin immediate pricing intelligence right next to the **Se
 ## 4. Authentication, Roles & Demo Data
 
 > [!WARNING]
-> **Demo / Grading Credentials Only.** The seeded accounts and default fallback `JWT_SECRET` (`dev-desk-tech-gear-secret-key`) are intended strictly for local development, demos, and course grading. Set a strong `JWT_SECRET` in `server/.env` and replace seeded passwords before any public deployment.
+> **Demo / Grading Accounts Only.** No hardcoded passwords or JWT secrets are committed to the repository. Set `JWT_SECRET`, `SEED_ADMIN_PASSWORD`, and `SEED_CUSTOMER_PASSWORD` in `server/.env` (see `server/.env.example`). If `SEED_*_PASSWORD` variables are omitted, `npm run seed` generates random one-time passwords and prints them once to stdout; if `JWT_SECRET` is omitted outside production, the server generates an ephemeral per-session secret with a warning (and throws in `NODE_ENV=production`).
 
 ### Seeded Demo Accounts
 
-| Role | Name | Email | Password | Seeded Activity |
+| Role | Name | Email | Password Source | Seeded Activity |
 | :--- | :--- | :--- | :--- | :--- |
-| **Store Admin** (`admin`) | Store Admin | `admin@desktech.store` | `Admin123!` | Full inventory & timed-deal access; replies in seeded support thread |
-| **Customer** (`customer`) | Alex Rivera | `alex@example.com` | `Customer123!` | Active price alerts, notifications, sample orders & support chat thread |
-| **Customer** (`customer`) | Maya Chen | `maya@example.com` | `Customer123!` | Active price alerts contributing to Admin `avg_target_price` demand metrics |
-| **Customer** (`customer`) | Jordan Patel | `jordan@example.com` | `Customer123!` | Active price alerts & sample order contributing to Admin demand analytics |
+| **Store Admin** (`admin`) | Store Admin | `admin@desktech.store` | `SEED_ADMIN_PASSWORD` (or generated on seed) | Full inventory & timed-deal access; replies in seeded support thread |
+| **Customer** (`customer`) | Alex Rivera | `alex@example.com` | `SEED_CUSTOMER_PASSWORD` (or generated on seed) | Active price alerts, notifications, sample orders & support chat thread |
+| **Customer** (`customer`) | Maya Chen | `maya@example.com` | `SEED_CUSTOMER_PASSWORD` (or generated on seed) | Active price alerts contributing to Admin `avg_target_price` demand metrics |
+| **Customer** (`customer`) | Jordan Patel | `jordan@example.com` | `SEED_CUSTOMER_PASSWORD` (or generated on seed) | Active price alerts & sample order contributing to Admin demand analytics |
 
 ### Role Boundaries & Middleware
 
@@ -210,7 +210,7 @@ Copy `server/.env.example` to `server/.env` if you want custom values:
 | :--- | :--- | :--- |
 | `PORT` | `4000` | Express + Socket.IO server listening port. |
 | `CLIENT_ORIGIN` | `http://localhost:5173` | Allowed CORS origin for REST and Socket.IO. |
-| `JWT_SECRET` | `dev-desk-tech-gear-secret-key` | Secret key used to sign and verify JWTs. |
+| `JWT_SECRET` | *(ephemeral random in dev; required in prod)* | Secret key used to sign and verify JWTs. |
 | `DB_PATH` | `./data/store.db` | Path to SQLite database file (relative to `server/` or absolute; overridden by tests to use `os.tmpdir()`). |
 
 Vite (`client/vite.config.js`) runs on `http://localhost:5173` and proxies `/api` and `/socket.io` (`ws: true`) to `http://localhost:4000`.

@@ -1,3 +1,4 @@
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const net = require('node:net');
 const os = require('node:os');
@@ -12,7 +13,9 @@ const SERVER_ENTRY = path.join(SERVER_ROOT, 'src', 'index.js');
 const serverRequire = createRequire(path.join(SERVER_ROOT, 'package.json'));
 const Database = serverRequire('better-sqlite3');
 
-const TEST_JWT_SECRET = 'test-suite-jwt-secret-key';
+const TEST_JWT_SECRET = crypto.randomBytes(32).toString('hex');
+const TEST_ADMIN_PASSWORD = `Adm-${crypto.randomBytes(12).toString('base64url')}`;
+const TEST_CUSTOMER_PASSWORD = `Cus-${crypto.randomBytes(12).toString('base64url')}`;
 
 function createTempDb(prefix = 'meow-mart-test-') {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -42,6 +45,8 @@ function runSeed({ dbPath, reset = false }) {
       ...process.env,
       DB_PATH: dbPath,
       JWT_SECRET: TEST_JWT_SECRET,
+      SEED_ADMIN_PASSWORD: TEST_ADMIN_PASSWORD,
+      SEED_CUSTOMER_PASSWORD: TEST_CUSTOMER_PASSWORD,
     },
     encoding: 'utf8',
     timeout: 20000,
@@ -191,6 +196,8 @@ module.exports = {
   SERVER_ROOT,
   SEED_SCRIPT,
   TEST_JWT_SECRET,
+  TEST_ADMIN_PASSWORD,
+  TEST_CUSTOMER_PASSWORD,
   createTempDb,
   openDb,
   runSeed,

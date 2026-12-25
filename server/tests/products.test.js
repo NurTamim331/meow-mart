@@ -1,6 +1,8 @@
 const { describe, it, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const {
+  TEST_ADMIN_PASSWORD,
+  TEST_CUSTOMER_PASSWORD,
   createTempDb,
   openDb,
   runSeed,
@@ -125,13 +127,13 @@ describe('Public Products API', () => {
 
     const customerLogin = await server.request('/api/auth/login', {
       method: 'POST',
-      body: { email: 'alex@example.com', password: 'Customer123!' },
+      body: { email: 'alex@example.com', password: TEST_CUSTOMER_PASSWORD },
     });
     customerToken = customerLogin.json.token;
 
     const adminLogin = await server.request('/api/auth/login', {
       method: 'POST',
-      body: { email: 'admin@desktech.store', password: 'Admin123!' },
+      body: { email: 'admin@desktech.store', password: TEST_ADMIN_PASSWORD },
     });
     adminToken = adminLogin.json.token;
   });
