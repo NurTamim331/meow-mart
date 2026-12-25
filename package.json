@@ -1,0 +1,18 @@
+{
+  "name": "desk-tech-gear-store",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GED 1005 Desk & Tech Gear E-Commerce Platform with Smart Price Tracker",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "node node_modules/concurrently/dist/bin/index.js -n SERVER,CLIENT -c cyan,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "seed": "npm --prefix server run seed",
+    "test": "node --test server/tests/*.test.js"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

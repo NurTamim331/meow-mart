@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env
+*.db*
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+# Temporary scraped/downloaded image directories
+.tmp-images/
+.tmp_images/
+tmp_images/
+temp_images/
+tmp-images/
+temp-images/
+server/data/images/
+server/data/tmp_images/
+server/data/scraped_images/
+.DS_Store
+*.log
